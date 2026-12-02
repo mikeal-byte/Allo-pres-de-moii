@@ -6,112 +6,153 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Allo Près de Moi - Guyane</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5f3;color:#222}
-header{background:#087c52;color:white;text-align:center;padding:25px 12px}
-header h1{margin:0;font-size:30px}
-header p{margin-bottom:0}
-nav{display:flex;justify-content:center;gap:15px;background:#075e40;padding:13px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-weight:bold}
-main{max-width:850px;margin:auto;padding:18px}
-h2{color:#087c52}
-.search,input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{background:#087c52;color:white;border:0;padding:13px 18px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 7px #ddd}
-.card h3{margin-top:0;color:#087c52}
-.tag{color:#087c52;font-weight:bold}
-footer{text-align:center;background:#075e40;color:white;padding:20px;margin-top:30px}
-#formulaire{display:none}
+* {
+box-sizing: border-box;
+}
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f2f5f3;
+color: #222;
+}
+header {
+background: #087c50;
+color: white;
+text-align: center;
+padding: 30px 15px;
+}
+header h1 {
+font-size: 30px;
+margin: 0 0 10px;
+}
+header p {
+margin: 0;
+}
+nav {
+background: #075d3e;
+padding: 12px;
+text-align: center;
+}
+nav a {
+color: white;
+text-decoration: none;
+margin: 8px;
+font-weight: bold;
+}
+main {
+max-width: 900px;
+margin: auto;
+padding: 20px;
+}
+.intro {
+background: white;
+padding: 25px;
+border-radius: 12px;
+text-align: center;
+margin-bottom: 20px;
+}
+h2 {
+color: #087c50;
+}
+.services {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 15px;
+}
+.card {
+background: white;
+padding: 20px;
+border-radius: 12px;
+text-align: center;
+box-shadow: 0 2px 8px #00000012;
+}
+.card a, .contact {
+display: inline-block;
+background: #087c50;
+color: white;
+padding: 12px 18px;
+border-radius: 8px;
+text-decoration: none;
+margin-top: 10px;
+}
+.contact {
+font-weight: bold;
+}
+footer {
+background: #075d3e;
+color: white;
+text-align: center;
+padding: 20px;
+margin-top: 30px;
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>📍 Allo Près de Moi</h1>
-<p>Les services et petites annonces près de chez vous en Guyane</p>
+<h1>Allo Près de Moi</h1>
+<p>Les services et petites annonces près de chez vous !</p>
+<p>Partout en Guyane française</p>
 </header>
+
 <nav>
 <a href="#accueil">Accueil</a>
+<a href="#services">Services</a>
 <a href="#annonces">Annonces</a>
-<a href="#publier">Publier</a>
+<a href="#contact">Contact</a>
 </nav>
+
 <main>
-<section id="accueil">
-<h2>Bienvenue en Guyane !</h2>
-<p>Trouvez un service, proposez votre savoir-faire ou publiez une annonce.</p>
-<input class="search" id="recherche" placeholder="Rechercher un service ou une annonce..." oninput="filtrer()">
+<section class="intro" id="accueil">
+<h2>Bienvenue sur Allo Près de Moi !</h2>
+<p>Retrouvez facilement des services, des professionnels et des petites annonces en Guyane.</p>
+<p>Un site simple pour mettre les habitants de Guyane en relation.</p>
+</section>
+
+<section id="services">
+<h2>Nos services</h2>
+<div class="services">
+<div class="card">
+<h3>🔧 Bricolage</h3>
+<p>Besoin d'un coup de main pour vos travaux ?</p>
+</div>
+<div class="card">
+<h3>🚗 Automobile</h3>
+<p>Réparation, entretien et services automobiles.</p>
+</div>
+<div class="card">
+<h3>🌳 Jardinage</h3>
+<p>Entretien de jardin et espaces verts.</p>
+</div>
+<div class="card">
+<h3>🏠 Maison</h3>
+<p>Services et aide à domicile.</p>
+</div>
+</div>
 </section>
 
 <section id="annonces">
-<h2>Dernières annonces</h2>
-<div id="liste">
+<h2>Petites annonces</h2>
 <div class="card">
-<h3>Bienvenue sur Allo Près de Moi</h3>
-<p>La plateforme locale pour les habitants de Guyane.</p>
-</div>
+<h3>Publiez votre annonce</h3>
+<p>Vous proposez un service ou souhaitez publier une annonce ?</p>
+<p>Contactez-nous pour présenter votre annonce sur le site.</p>
 </div>
 </section>
 
-<section id="publier">
-<h2>➕ Publier une annonce</h2>
-<button onclick="document.getElementById('formulaire').style.display='block'">Déposer une annonce</button>
-<div id="formulaire" class="card">
-<input id="titre" placeholder="Titre de votre annonce">
-<select id="categorie">
-<option>Services</option>
-<option>Vente</option>
-<option>Location</option>
-<option>Emploi</option>
-<option>Autre</option>
-</select>
-<select id="ville">
-<option>Cayenne</option>
-<option>Matoury</option>
-<option>Rémire-Montjoly</option>
-<option>Kourou</option>
-<option>Macouria</option>
-<option>Saint-Laurent-du-Maroni</option>
-<option>Autre commune</option>
-</select>
-<textarea id="description" placeholder="Décrivez votre annonce"></textarea>
-<input id="telephone" placeholder="Téléphone de contact">
-<button onclick="publier()">Publier</button>
+<section id="contact">
+<h2>Nous contacter</h2>
+<div class="card">
+<p>Pour proposer un service ou une annonce, contactez-nous.</p>
+<a class="contact" href="mailto:contact@allopresdemoi.fr">Nous contacter</a>
 </div>
 </section>
 </main>
+
 <footer>
-<p>Allo Près de Moi © 2026</p>
-<p>La Guyane à portée de main !</p>
+<p>© 2026 Allo Près de Moi - Guyane</p>
+<p>Un service proche de vous !</p>
 </footer>
-<script>
-let annonces=[];
-function publier(){
-let titre=document.getElementById('titre').value;
-let categorie=document.getElementById('categorie').value;
-let ville=document.getElementById('ville').value;
-let description=document.getElementById('description').value;
-let telephone=document.getElementById('telephone').value;
-if(!titre||!description||!telephone){alert("Remplissez tous les champs");return}
-let annonce={titre,categorie,ville,description,telephone};
-annonces.push(annonce);
-afficher();
-document.getElementById('titre').value='';
-document.getElementById('description').value='';
-document.getElementById('telephone').value='';
-alert("Annonce ajoutée !");
-}
-function afficher(){
-let liste=document.getElementById('liste');
-liste.innerHTML='';
-annonces.forEach(a=>{
-liste.innerHTML+=`<div class="card"><h3>${a.titre}</h3><p class="tag">${a.categorie} - ${a.ville}</p><p>${a.description}</p><p>Contact : ${a.telephone}</p></div>`;
-});
-}
-function filtrer(){
-let recherche=document.getElementById('recherche').value.toLowerCase();
-document.querySelectorAll('#liste .card').forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(recherche)?'block':'none';
-});
-}
-</script>
+
 </body>
 </html>
