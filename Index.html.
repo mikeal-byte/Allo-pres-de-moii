@@ -4,45 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Allo Près de Moi</title>
+<title>Allo Près de Moi - Guyane</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5f8;color:#222}
-header{background:#087f5b;color:white;padding:25px 16px;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6f4;color:#222}
+header{background:#087d55;color:white;text-align:center;padding:28px 15px}
 header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-main{padding:18px;max-width:600px;margin:auto}
+header p{margin-bottom:0}
+main{max-width:650px;margin:auto;padding:18px}
 .search{width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+button{border:0;border-radius:10px;padding:14px;background:#087d55;color:white;font-size:15px;font-weight:bold}
 h2{font-size:20px;margin-top:25px}
-.categories{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.category{background:white;padding:18px 10px;border-radius:12px;text-align:center;font-weight:bold;box-shadow:0 2px 6px #ddd}
-.card{background:white;padding:16px;border-radius:12px;margin-top:12px}
-button{background:#087f5b;color:white;border:0;padding:13px;border-radius:9px;font-size:15px;width:100%;margin-top:10px}
-footer{text-align:center;padding:25px;color:#666;font-size:13px}
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:white;border-radius:10px;padding:17px;text-align:center;border:1px solid #ddd}
+form{background:white;padding:16px;border-radius:12px;margin-top:20px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+.annonce{background:white;padding:14px;margin:10px 0;border-radius:10px}
+small{color:#666}
+footer{text-align:center;padding:25px;color:#666}
 </style>
 </head>
 <body>
 <header>
-<h1>📍 Allo Près de Moi</h1>
-<p>Trouvez ce dont vous avez besoin près de chez vous en Guyane !</p>
+<h1>Allo Près de Moi</h1>
+<p>Les bonnes annonces près de chez vous !</p>
+<strong> Toute la Guyane 🇬🇫 </strong>
 </header>
 <main>
-<input class="search" id="search" placeholder="🔎 Que recherchez-vous ?">
+<input class="search" id="recherche" placeholder="🔎 Rechercher une annonce..." oninput="filtrer()">
+
+<div class="actions">
+<button onclick="document.getElementById('formulaire').scrollIntoView()">+ Déposer une annonce</button>
+<button onclick="document.getElementById('annonces').scrollIntoView()">Voir les annonces</button>
+</div>
+
 <h2>Nos catégories</h2>
 <div class="categories">
-<div class="category">🔧 Artisans</div>
-<div class="category">🚗 Transport</div>
-<div class="category">🍔 Restaurants</div>
-<div class="category">🏠 Logement</div>
-<div class="category">🛍️ Commerces</div>
-<div class="category">💼 Services</div>
+<div class="cat" onclick="choisir('Voitures')">🚗<br>Voitures</div>
+<div class="cat" onclick="choisir('Maison')">🏠<br>Maison</div>
+<div class="cat" onclick="choisir('Bricolage')">🔧<br>Bricolage</div>
+<div class="cat" onclick="choisir('Jardinage')">🌳<br>Jardinage</div>
+<div class="cat" onclick="choisir('Services')">🛠️<br>Services</div>
+<div class="cat" onclick="choisir('Divers')">📦<br>Divers</div>
 </div>
-<h2>Publier une annonce</h2>
-<div class="card">
-<p>Vous proposez un service ou un produit ? Faites-vous connaître en Guyane !</p>
-<button onclick="alert('La publication des annonces sera bientôt disponible !')">Déposer une annonce</button>
+
+<form id="formulaire">
+<h2>Déposer une annonce</h2>
+<input id="titre" placeholder="Titre de l'annonce" required>
+<select id="categorie" required>
+<option value="">Choisir une catégorie</option>
+<option>Voitures</option><option>Maison</option>
+<option>Bricolage</option><option>Jardinage</option>
+<option>Services</option><option>Divers</option>
+</select>
+<select id="commune" required>
+<option value="">Choisir une commune</option>
+<option>Cayenne</option><option>Matoury</option>
+<option>Rémire-Montjoly</option><option>Macouria</option>
+<option>Kourou</option><option>Montsinéry-Tonnegrande</option>
+<option>Roura</option><option>Saint-Laurent-du-Maroni</option>
+<option>Mana</option><option>Awala-Yalimapo</option>
+<option>Iracoubo</option><option>Sinnamary</option>
+<option>Saint-Élie</option><option>Maripasoula</option>
+<option>Grand-Santi</option><option>Apatou</option>
+<option>Papaïchton</option><option>Saül</option>
+<option>Camopi</option><option>Ouanary</option>
+<option>Régina</option><option>Saint-Georges</option>
+<option>Organabo</option>
+</select>
+<textarea id="description" placeholder="Description de votre annonce" required></textarea>
+<input id="prix" placeholder="Prix (facultatif)">
+<input id="telephone" type="tel" placeholder="Téléphone / WhatsApp" required>
+<button type="submit" style="width:100%">Publier mon annonce</button>
+</form>
+
+<h2>Les annonces</h2>
+<div id="annonces">
+<p><small>Les annonces publiées apparaîtront ici.</small></p>
 </div>
 </main>
-<footer>Allo Près de Moi – Guyane 🇬🇫</footer>
+<footer>Allo Près de Moi - Guyane 🇬🇫</footer>
+
+<script>
+function choisir(c){
+document.getElementById('categorie').value=c;
+document.getElementById('formulaire').scrollIntoView();
+}
+function filtrer(){
+let q=document.getElementById('recherche').value.toLowerCase();
+document.querySelectorAll('.annonce').forEach(a=>{
+a.style.display=a.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+document.getElementById('formulaire').addEventListener('submit',function(e){
+e.preventDefault();
+let titre=document.getElementById('titre').value;
+let categorie=document.getElementById('categorie').value;
+let commune=document.getElementById('commune').value;
+let description=document.getElementById('description').value;
+let prix=document.getElementById('prix').value;
+let telephone=document.getElementById('telephone').value;
+let annonce=document.createElement('div');
+annonce.className='annonce';
+let h=document.createElement('h3');
+h.textContent=titre;
+let p=document.createElement('p');
+p.textContent=description;
+let info=document.createElement('small');
+info.textContent=categorie+' • '+commune+(prix?' • '+prix:'');
+let contact=document.createElement('p');
+contact.textContent='Téléphone / WhatsApp : '+telephone;
+annonce.append(h,info,p,contact);
+document.getElementById('annonces').prepend(annonce);
+this.reset();
+alert('Annonce ajoutée sur cette page !');
+});
+</script>
 </body>
 </html>
